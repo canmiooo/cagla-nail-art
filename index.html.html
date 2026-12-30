@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Çağla Nail Art Studio 💅</title>
+  <style>
+    :root {
+      --bg-blush: #fff4f6;
+      --bg-cream: #fdf6ef;
+      --bg-rose: #f8e5ee;
+      --card: rgba(255, 255, 255, 0.9);
+      --accent: #d9468f;
+      --accent-dark: #a21c5e;
+      --accent-soft: #fce7f3;
+      --gold: #d4a359;
+      --gold-soft: #fef7e8;
+      --purple: #7c3aed;
+      --text: #3b2833;
+      --muted: #7d6272;
+      --border: rgba(217, 70, 143, 0.18);
+      --shadow: 0 18px 42px rgba(131, 24, 67, 0.11);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(252, 207, 224, 0.52) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(244, 218, 174, 0.35) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(235, 216, 255, 0.38) 0%, transparent 45%),
+        linear-gradient(140deg, var(--bg-blush), var(--bg-cream) 52%, var(--bg-rose));
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 252, 250, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid rgba(217, 70, 143, 0.14);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f472b6, #a855f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(217, 70, 143, 0.3);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.25px;
+      background: linear-gradient(90deg, #9d174d, #7e22ce);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Mode Switcher */
+    .mode-switch {
+      display: inline-flex;
+      background: #fdf2f8;
+      border: 1.5px solid #f8cfe3;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, #e11d74, #9333ea);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(225, 29, 116, 0.25);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1.5px solid #f2d3e2;
+      background: #fff;
+      color: var(--text);
+      border-radius: 13px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.95); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e11d74, #9333ea);
+      color: #fff;
+      border: none;
+      box-shadow: 0 6px 15px rgba(225, 29, 116, 0.28);
+    }
+
+    .btn-soft {
+      background: #fff8fc;
+      border-color: #f4d3e3;
+      color: #9d174d;
+    }
+
+    .btn-danger {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: #be123c;
+    }
+
+    /* Main Layout */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      main {
+        grid-template-columns: 1fr;
+        padding: 10px;
+        gap: 12px;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Stage Card */
+    .stage-card {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Client Order Card */
+    .client-card {
+      display: none;
+      background: linear-gradient(135deg, #fff5fa, #f6f0ff);
+      border: 1.5px solid #f4c6de;
+      border-radius: 16px;
+      padding: 10px 14px;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .client-card.show { display: flex; }
+
+    .client-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .client-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fbcfe8, #e9d5ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
+    }
+
+    .client-text strong {
+      display: block;
+      font-size: 13px;
+      color: #9d174d;
+    }
+
+    .client-text span {
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .checklist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .check-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1.5px solid #e7d4ea;
+      color: var(--muted);
+    }
+
+    .check-pill.done {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #047857;
+    }
+
+    .client-score {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #b45309;
+    }
+
+    /* Canvas Container */
+    .canvas-container {
+      position: relative;
+      width: 100%;
+      height: 490px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 28% 16%, #fff5f8, #f7efe8 55%, #f0e6f8);
+      border: 1.5px solid #f7d9e8;
+    }
+
+    @media (max-width: 600px) {
+      .canvas-container { height: 385px; }
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .stage-hint {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #f6cde0;
+      color: #9d174d;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(157, 23, 77, 0.1);
+    }
+
+    .jewelry-toggle {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #ebd4a8;
+      color: #8f6520;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 4px 12px rgba(180, 128, 40, 0.12);
+    }
+
+    /* UV Lamp Overlay */
+    .uv-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(91, 33, 182, 0.28);
+      box-shadow: inset 0 0 110px rgba(124, 58, 237, 0.9);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 15;
+      overflow: hidden;
+    }
+
+    .uv-overlay.active { display: flex; }
+
+    .uv-sweep {
+      position: absolute;
+      top: -12%;
+      bottom: -12%;
+      width: 110px;
+      background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.7), rgba(255, 255, 255, 0.8), rgba(147, 197, 253, 0.7), transparent);
+      transform: skewX(-16deg);
+      animation: uvSweep 1.05s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes uvSweep {
+      from { left: -28%; }
+      to { left: 125%; }
+    }
+
+    .uv-box {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid #a78bfa;
+      border-radius: 22px;
+      padding: 18px 26px;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(109, 40, 217, 0.35);
+    }
+
+    .uv-box h3 { margin: 4px 0; color: #5b21b6; font-size: 17px; }
+    .uv-box p { margin: 0 0 10px; color: #7c3aed; font-size: 13px; font-weight: 700; }
+
+    .progress-track {
+      width: 190px;
+      height: 10px;
+      background: #ede9fe;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #7c3aed, #ec4899);
+      transition: width 0.08s linear;
+    }
+
+    /* Finger Bar */
+    .finger-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .finger-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid #f3d0e1;
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .finger-btn.active {
+      background: #e11d74;
+      color: #fff;
+      border-color: #e11d74;
+      box-shadow: 0 4px 10px rgba(225, 29, 116, 0.25);
+    }
+
+    /* Side Panel */
+    .panel-card {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .tab-btn {
+      border: 1.5px solid #f3d0e1;
+      background: #fff;
+      color: var(--muted);
+      border-radius: 13px;
+      padding: 8px 2px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn .ico { font-size: 16px; }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #e11d74, #9333ea);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 5px 12px rgba(225, 29, 116, 0.25);
+    }
+
+    .panel-section {
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .panel-section.active { display: flex; }
+
+    .section-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #9d174d;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+
+    .option-card {
+      border: 1.5px solid #f3d0e1;
+      background: #fff;
+      border-radius: 13px;
+      padding: 9px 5px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      transition: all 0.14s ease;
+    }
+
+    .option-card:active { transform: scale(0.95); }
+
+    .option-card.active {
+      border-color: #e11d74;
+      background: #fdf2f8;
+      color: #9d174d;
+      box-shadow: 0 4px 10px rgba(225, 29, 116, 0.14);
+    }
+
+    .option-card .big { display: block; font-size: 18px; margin-bottom: 2px; }
+
+    .skin-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .skin-swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+      transition: transform 0.12s ease;
+    }
+
+    .skin-swatch.active {
+      border-color: #e11d74;
+      transform: scale(1.12);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+    }
+
+    .swatch {
+      aspect-ratio: 1;
+      border-radius: 11px;
+      border: 2.5px solid #fff;
+      box-shadow: 0 3px 7px rgba(0, 0, 0, 0.14);
+      cursor: pointer;
+      transition: transform 0.13s ease;
+    }
+
+    .swatch:hover { transform: scale(1.08); }
+    .swatch.active { border-color: #3b2833; transform: scale(1.08); }
+
+    .spa-box {
+      background: #fdf2f8;
+      border: 1.5px solid #f7cfe2;
+      border-radius: 15px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .mini-bar { width: 100%; height: 8px; background: #fff; border-radius: 999px; overflow: hidden; }
+    .mini-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ec4899, #9333ea); transition: width 0.2s ease; }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .slider-row input[type="range"] { flex: 1; accent-color: #e11d74; }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    input[type="color"] {
+      width: 36px;
+      height: 28px;
+      border: none;
+      border-radius: 8px;
+      background: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .divider { border: none; border-top: 1.5px solid #fce7f3; margin: 2px 0; }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f3e8ff;
+      color: #6b21a8;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1.5px solid #e9d5ff;
+      width: fit-content;
+    }
+
+    .toggle-pill input { accent-color: #9333ea; margin: 0; }
+
+    /* Celebration Banner */
+    .celebration-banner {
+      display: none;
+      background: linear-gradient(135deg, #fef3c7, #fce7f3);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 11px;
+      text-align: center;
+      gap: 7px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .celebration-banner.show { display: flex; }
+    .celebration-banner h4 { margin: 0; color: #b45309; font-size: 14.5px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #f9a8d4;
+      color: #9d174d;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(225, 29, 116, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 60;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Müzik Widget */
+    .music-widget {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      width: 292px;
+      max-width: calc(100vw - 24px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid #f4c6de;
+      border-radius: 20px;
+      padding: 13px;
+      box-shadow: 0 14px 36px rgba(157, 23, 77, 0.18);
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .music-widget.open { display: flex; }
+
+    .music-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .music-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+    .music-disc {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ec4899, #9333ea);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .music-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #9d174d;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-sub { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+
+    .music-close {
+      border: none;
+      background: #fdf2f8;
+      color: #9d174d;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 14px; margin-left: auto; }
+    .eq-bars span { width: 3px; height: 4px; background: #ec4899; border-radius: 2px; }
+    .music-widget.playing .eq-bars span { animation: eqPulse 0.65s ease-in-out infinite alternate; }
+    .music-widget.playing .eq-bars span:nth-child(2) { animation-delay: 0.16s; }
+    .music-widget.playing .eq-bars span:nth-child(3) { animation-delay: 0.34s; }
+    .music-widget.playing .eq-bars span:nth-child(4) { animation-delay: 0.12s; }
+
+    @keyframes eqPulse { from { height: 4px; } to { height: 14px; } }
+
+    .music-link-btn {
+      display: block;
+      text-decoration: none;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ef4444, #e11d74);
+      color: #fff;
+    }
+
+    .music-file-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #fdf2f8;
+      border: 1.5px dashed #ec4899;
+      color: #9d174d;
+      cursor: pointer;
+    }
+
+    .music-controls {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: #fdf2f8;
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+
+    .music-controls.show { display: flex; }
+
+    .music-play-btn {
+      border: none;
+      background: linear-gradient(135deg, #ec4899, #9333ea);
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .music-vol { flex: 1; accent-color: #ec4899; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">💅</div>
+      <div>
+        <h1>Çağla Nail Art Studio</h1>
+        <p>Butik Manikür, Jel Oje &amp; Nail Art Salonu</p>
+      </div>
+    </div>
+
+    <div class="mode-switch">
+      <button class="mode-btn active" id="modeFree">🎨 Serbest Stüdyo</button>
+      <button class="mode-btn" id="modeClient">👑 Müşteri Modu</button>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn" id="btnMusic" title="Müzik Çalar">🎵 Müzik</button>
+      <button class="btn" id="btnSound" title="Ses Efektleri">🔊</button>
+      <button class="btn" id="btnUndo" title="Geri Al">↩️</button>
+      <button class="btn btn-danger" id="btnReset">🔄 Sıfırla</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- SOL: Gerçekçi El & Tırnak Sahnesi -->
+    <section class="card stage-card">
+      <!-- Müşteri Sipariş Kartı -->
+      <div class="client-card" id="clientCard">
+        <div class="client-info">
+          <div class="client-avatar" id="clientAvatar">👩🏻</div>
+          <div class="client-text">
+            <strong id="clientName">Selin'in Siparişi</strong>
+            <span id="clientQuote">Badem şekli, pembe parlak jel ve inci ister!</span>
+          </div>
+        </div>
+        <div class="checklist" id="clientChecklist"></div>
+        <div class="client-score">
+          <span>⭐ <span id="starCount">0</span></span>
+          <button class="btn" id="btnNextClient" style="padding:5px 9px; font-size:11px;">Sonraki ➡️</button>
+        </div>
+      </div>
+
+      <!-- Kutlama Banner -->
+      <div class="celebration-banner" id="celebrationBanner">
+        <h4>🎉 Müşteri Bayıldı! +3 Yıldız ⭐</h4>
+        <button class="btn btn-primary" id="btnClaimNext">👑 Sonraki Müşteri</button>
+      </div>
+
+      <div class="canvas-container" id="canvasBox">
+        <div class="stage-hint" id="stageHint">🧽 Tırnağa dokun veya sürterek törpüle!</div>
+        <button class="jewelry-toggle" id="btnJewelry">💍 Takı: Açık</button>
+        <canvas id="nailCanvas"></canvas>
+
+        <!-- UV Lamba Overlay -->
+        <div class="uv-overlay" id="uvOverlay">
+          <div class="uv-sweep"></div>
+          <div class="uv-box">
+            <div style="font-size:34px;">💜</div>
+            <h3>UV Lamba Kurutuyor...</h3>
+            <p>Kalan süre: <span id="uvCountdown">3</span> sn</p>
+            <div class="progress-track">
+              <div class="progress-fill" id="uvProgress"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Parmak Seçici -->
+      <div class="finger-bar">
+        <button class="finger-btn" data-finger="0">Başparmak</button>
+        <button class="finger-btn active" data-finger="1">İşaret</button>
+        <button class="finger-btn" data-finger="2">Orta</button>
+        <button class="finger-btn" data-finger="3">Yüzük</button>
+        <button class="finger-btn" data-finger="4">Serçe</button>
+      </div>
+    </section>
+
+    <!-- SAĞ: Sekmeli Araç Paneli -->
+    <aside class="card panel-card">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="prep"><span class="ico">🧴</span>Bakım</button>
+        <button class="tab-btn" data-tab="shape"><span class="ico">💅</span>Şekil/Renk</button>
+        <button class="tab-btn" data-tab="art"><span class="ico">🎨</span>Desen</button>
+        <button class="tab-btn" data-tab="charms"><span class="ico">💎</span>3D Süs</button>
+        <button class="tab-btn" data-tab="uv"><span class="ico">💜</span>UV/Kaydet</button>
+      </div>
+
+      <!-- 1. BAKIM -->
+      <div class="panel-section active" id="tab-prep">
+        <h3 class="section-title">Manikür &amp; Tırnak Hazırlığı</h3>
+        <div class="spa-box">
+          <div class="slider-row">
+            <span>Törpü Pürüzsüzlüğü</span>
+            <span id="filePct">0%</span>
+          </div>
+          <div class="mini-bar"><div class="mini-fill" id="fileBar"></div></div>
+          <button class="btn" id="btnFile">🧽 Törpüle (Tıkla veya Sürt)</button>
+        </div>
+        <div class="grid-2">
+          <button class="option-card" id="btnOil"><span class="big">💧</span>Kütikül Yağı</button>
+          <button class="option-card" id="btnBase"><span class="big">✨</span>Baz Kat (Base)</button>
+        </div>
+        <p style="font-size:11.5px; color:var(--muted); margin:0;">
+          Tırnak üzerinde parmağını veya fareyi gezdirdiğinde törpü tozu ve ışıltılar uçar!
+        </p>
+      </div>
+
+      <!-- 2. ŞEKİL & RENK -->
+      <div class="panel-section" id="tab-shape">
+        <h3 class="section-title">Ten Rengi</h3>
+        <div class="skin-row" id="skinRow">
+          <button class="skin-swatch" data-skin="0" style="background:#f9dcd0;" title="Açık"></button>
+          <button class="skin-swatch active" data-skin="1" style="background:#ecc3ab;" title="Buğday"></button>
+          <button class="skin-swatch" data-skin="2" style="background:#d29e7c;" title="Bronz"></button>
+          <button class="skin-swatch" data-skin="3" style="background:#9d6b4c;" title="Koyu"></button>
+        </div>
+
+        <h3 class="section-title">Tırnak Şekli</h3>
+        <div class="grid-3">
+          <button class="option-card" data-shape="oval"><span class="big">⬭</span>Oval</button>
+          <button class="option-card active" data-shape="almond"><span class="big">💧</span>Badem</button>
+          <button class="option-card" data-shape="coffin"><span class="big">⚱️</span>Balerin</button>
+          <button class="option-card" data-shape="square"><span class="big">▭</span>Küt</button>
+          <button class="option-card" data-shape="stiletto"><span class="big">🔺</span>Stiletto</button>
+        </div>
+
+        <h3 class="section-title">Doku / Bitiş</h3>
+        <div class="grid-3">
+          <button class="option-card active" data-finish="glossy"><span class="big">✨</span>Jel</button>
+          <button class="option-card" data-finish="matte"><span class="big">🤍</span>Mat</button>
+          <button class="option-card" data-finish="chrome"><span class="big">🪞</span>Krom</button>
+          <button class="option-card" data-finish="glitter"><span class="big">🌟</span>Simli</button>
+          <button class="option-card" data-finish="cateye"><span class="big">🔮</span>Kedi Gözü</button>
+        </div>
+
+        <h3 class="section-title">Oje Renk Paleti</h3>
+        <div class="swatch-grid" id="colorPalette"></div>
+      </div>
+
+      <!-- 3. DESEN & ÇİZİM -->
+      <div class="panel-section" id="tab-art">
+        <h3 class="section-title">Desen Şablonları</h3>
+        <div class="grid-3">
+          <button class="option-card active" data-pattern="none"><span class="big">🚫</span>Yok</button>
+          <button class="option-card" data-pattern="french"><span class="big">🌙</span>French</button>
+          <button class="option-card" data-pattern="ombre"><span class="big">🌈</span>Ombre</button>
+          <button class="option-card" data-pattern="marble"><span class="big">🌊</span>Mermer</button>
+          <button class="option-card" data-pattern="dots"><span class="big">⚪</span>Puantiye</button>
+          <button class="option-card" data-pattern="hearts"><span class="big">❤️</span>Kalp</button>
+        </div>
+        <div class="color-row">
+          <span>Desen Rengi:</span>
+          <input type="color" id="patternColor" value="#ffffff" />
+        </div>
+
+        <hr class="divider" />
+
+        <h3 class="section-title">Serbest Liner Fırça</h3>
+        <label class="toggle-pill">
+          <input type="checkbox" id="drawModeCheck" />
+          ✏️ Serbest Çizim Modu
+        </label>
+        <div class="slider-row">
+          <span>Fırça: <strong id="brushSizeLbl">4</strong>px</span>
+          <input type="range" id="brushSize" min="2" max="12" value="4" />
+        </div>
+        <div class="color-row">
+          <span>Fırça Rengi:</span>
+          <input type="color" id="brushColor" value="#ffffff" />
+        </div>
+      </div>
+
+      <!-- 4. 3D SÜSLER -->
+      <div class="panel-section" id="tab-charms">
+        <h3 class="section-title">3D Taş &amp; Süs Seç</h3>
+        <div class="grid-3">
+          <button class="option-card active" data-sticker="💎"><span class="big">💎</span>Zirkon</button>
+          <button class="option-card" data-sticker="⚪"><span class="big">⚪</span>İnci</button>
+          <button class="option-card" data-sticker="🦋"><span class="big">🦋</span>Kelebek</button>
+          <button class="option-card" data-sticker="❤️"><span class="big">❤️</span>Kalp</button>
+          <button class="option-card" data-sticker="🎀"><span class="big">🎀</span>Kurdele</button>
+          <button class="option-card" data-sticker="✨"><span class="big">✨</span>Yıldız</button>
+          <button class="option-card" data-sticker="🌸"><span class="big">🌸</span>Çiçek</button>
+        </div>
+        <p style="font-size:11.5px; color:var(--muted); margin:0;">
+          Süs seçtikten sonra istediğin tırnağa dokunarak yerleştir!
+        </p>
+        <div class="grid-2">
+          <button class="btn btn-soft" id="btnCopyAll">✨ Tüm Ele Uygula</button>
+          <button class="btn btn-danger" id="btnClearNail">🧹 Tırnağı Temizle</button>
+        </div>
+      </div>
+
+      <!-- 5. UV LAMBA & KAYDET -->
+      <div class="panel-section" id="tab-uv">
+        <div style="text-align:center; padding:12px 6px; display:flex; flex-direction:column; gap:12px;">
+          <div style="font-size:44px;">💜✨</div>
+          <h3 style="margin:0; color:#5b21b6; font-size:18px;">UV Kurutma &amp; Kaydet</h3>
+          <p style="margin:0; font-size:12.5px; color:var(--muted);">
+            Jel ojenin ayna gibi parlaması için 3 saniye mor UV ışıkla kurut, sonra tasarımını imza ile PNG indir!
+          </p>
+          <button class="btn btn-primary" id="btnCure" style="padding:13px; font-size:14.5px;">
+            💜 UV Lamba ile Kurut
+          </button>
+          <button class="btn btn-soft" id="btnSave" style="padding:12px; font-size:14px;">
+            📸 Tasarımı PNG İndir
+          </button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast">Hazır!</div>
+
+  <!-- Kayan Müzik Widget -->
+  <div class="music-widget" id="musicWidget" aria-label="Müzik Çalar">
+    <div class="music-header">
+      <div class="music-title-wrap">
+        <div class="music-disc">🎵</div>
+        <div style="min-width:0;">
+          <div class="music-title" id="musicTrackTitle">Zeki Arkun - Ayrılıyoruz</div>
+          <div class="music-sub" id="musicTrackSub">Arka plan müziği</div>
+        </div>
+      </div>
+      <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <button class="music-close" id="btnMusicClose" title="Kapat">✕</button>
+    </div>
+
+    <a class="music-link-btn" href="https://www.youtube.com/results?search_query=Zeki+Arkun+Ayr%C4%B1l%C4%B1yoruz" target="_blank" rel="noopener noreferrer">
+      ▶️ YouTube'da Aç
+    </a>
+
+    <label class="music-file-label">
+      📂 Kendi MP3'ünü Seç
+      <input type="file" id="musicFileInput" accept="audio/*" hidden />
+    </label>
+
+    <div class="music-controls" id="musicControls">
+      <button class="music-play-btn" id="btnMusicPlay" title="Oynat/Duraklat">▶</button>
+      <span style="font-size:12px;">🔉</span>
+      <input type="range" class="music-vol" id="musicVolume" min="0" max="1" step="0.05" value="0.6" />
+    </div>
+
+    <audio id="bgAudio" loop preload="metadata"></audio>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // ---------- TEN RENKLERİ & PALET ----------
+      const SKIN_TONES = [
+        { light: "#ffeae0", mid: "#f6cfc0", dark: "#dca995", blush: "#f4b2b6" },
+        { light: "#fad7c0", mid: "#eab89b", dark: "#c99070", blush: "#e8a0a4" },
+        { light: "#e4b28d", mid: "#ce966e", dark: "#a86e4b", blush: "#c97b74" },
+        { light: "#b57e5c", mid: "#976142", dark: "#72442c", blush: "#94504a" }
+      ];
+
+      const PALETTE = [
+        // Nude & Pembe
+        { hex: "#fff1f2", fam: "pembe" }, { hex: "#fce7f3", fam: "pembe" },
+        { hex: "#f9a8d4", fam: "pembe" }, { hex: "#f472b6", fam: "pembe" },
+        { hex: "#ec4899", fam: "pembe" }, { hex: "#ebd4c4", fam: "nude" },
+        // Kırmızı & Bordo
+        { hex: "#e11d48", fam: "kırmızı" }, { hex: "#be123c", fam: "kırmızı" },
+        { hex: "#881337", fam: "kırmızı" }, { hex: "#c79484", fam: "nude" },
+        // Pastel & Lila
+        { hex: "#f3e8ff", fam: "lila" }, { hex: "#d8b4fe", fam: "lila" },
+        { hex: "#a855f7", fam: "lila" }, { hex: "#6d28d9", fam: "lila" },
+        { hex: "#bae6fd", fam: "mavi" }, { hex: "#38bdf8", fam: "mavi" },
+        { hex: "#1d4ed8", fam: "mavi" }, { hex: "#bbf7d0", fam: "yeşil" },
+        { hex: "#10b981", fam: "yeşil" }, { hex: "#fde047", fam: "sarı" },
+        // Metalik & Koyu
+        { hex: "#d4a359", fam: "altın" }, { hex: "#cbd5e1", fam: "gümüş" },
+        { hex: "#18181b", fam: "siyah" }, { hex: "#ffffff", fam: "beyaz" }
+      ];
+
+      const SHAPE_NAMES = { oval: "Oval", almond: "Badem", coffin: "Balerin", square: "Küt", stiletto: "Stiletto" };
+      const FINISH_NAMES = { glossy: "Jel", matte: "Mat", chrome: "Krom", glitter: "Simli", cateye: "Kedi Gözü" };
+
+      const CLIENT_ORDERS = [
+        { name: "Selin", avatar: "👩🏻", text: "Badem şekli, pembe jel ve inci ister!", shape: "almond", colorFam: "pembe", finish: "glossy", sticker: "⚪" },
+        { name: "Melis", avatar: "👩🏼", text: "Küt şekil, siyah krom ve zirkon taşlı olsun!", shape: "square", colorFam: "siyah", finish: "chrome", sticker: "💎" },
+        { name: "Zeynep", avatar: "👩🏽", text: "Balerin şekil, lila simli ve kelebek süslü!", shape: "coffin", colorFam: "lila", finish: "glitter", sticker: "🦋" },
+        { name: "Defne", avatar: "👩", text: "Stiletto şekil, kırmızı mat ve kalp sticker!", shape: "stiletto", colorFam: "kırmızı", finish: "matte", sticker: "❤️" },
+        { name: "Ece", avatar: "👧🏻", text: "Oval şekil, mavi kedi gözü ve yıldızlı!", shape: "oval", colorFam: "mavi", finish: "cateye", sticker: "✨" }
+      ];
+
+      // ---------- WEB AUDIO ----------
+      let audioCtx = null;
+      let soundOn = true;
+
+      function getAC() {
+        if (!soundOn) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playTone(freq, dur = 0.08, type = "sine", vol = 0.07) {
+        const ac = getAC();
+        if (!ac) return;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ac.currentTime);
+        gain.gain.setValueAtTime(vol, ac.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start();
+        osc.stop(ac.currentTime + dur);
+      }
+
+      function sfxPop() { playTone(560, 0.07, "sine", 0.07); setTimeout(() => playTone(780, 0.08, "sine", 0.04), 32); }
+      function sfxShimmer() { playTone(980, 0.09, "triangle", 0.04); setTimeout(() => playTone(1320, 0.1, "sine", 0.03), 45); }
+      function sfxUvHum() { playTone(110, 0.35, "sine", 0.04); }
+      function sfxChime() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => playTone(f, 0.24, "sine", 0.07), i * 80));
+      }
+
+      // ---------- DURUM ----------
+      function makeNail() {
+        return {
+          shape: "almond",
+          color: "#f9a8d4",
+          finish: "glossy",
+          pattern: "none",
+          patternColor: "#ffffff",
+          fileProgress: 0,
+          oil: false,
+          baseCoat: false,
+          cured: false,
+          strokes: [],
+          stickers: []
+        };
+      }
+
+      const state = {
+        mode: "free",
+        skinIndex: 1,
+        showJewelry: true,
+        activeTab: "prep",
+        selectedFinger: 1,
+        currentColor: "#f9a8d4",
+        currentFinish: "glossy",
+        patternColor: "#ffffff",
+        drawMode: false,
+        brushColor: "#ffffff",
+        brushSize: 4,
+        activeSticker: "💎",
+        nails: [makeNail(), makeNail(), makeNail(), makeNail(), makeNail()],
+        history: [],
+        particles: [],
+        isDown: false,
+        activeStroke: null,
+        drawFinger: -1,
+        stars: 0,
+        orderIdx: 0,
+        orderCompleted: false,
+        time: 0
+      };
+
+      const canvas = document.getElementById("nailCanvas");
+      const ctx = canvas.getContext("2d");
+      const canvasBox = document.getElementById("canvasBox");
+      const toastEl = document.getElementById("toast");
+      let fingerGeoms = [];
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+      }
+
+      function pushHistory() {
+        state.history.push(JSON.stringify(state.nails));
+        if (state.history.length > 20) state.history.shift();
+      }
+
+      function getColorFamily(hex) {
+        const f = PALETTE.find(p => p.hex.toLowerCase() === hex.toLowerCase());
+        return f ? f.fam : "diğer";
+      }
+
+      // ---------- PARTİKÜLLER ----------
+      function spawnParticles(x, y, type = "sparkle", count = 10) {
+        const map = {
+          sparkle: ["#ffffff", "#fbcfe8", "#fde047", "#e9d5ff"],
+          dust: ["#ffffff", "#f5e1d3", "#e2d4c8"],
+          oil: ["#fef08a", "#fde047", "#ffffff"],
+          confetti: ["#e11d74", "#9333ea", "#fbbf24", "#10b981", "#38bdf8"]
+        };
+        const cols = map[type] || map.sparkle;
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = type === "confetti" ? 2.2 + Math.random() * 5.2 : 0.8 + Math.random() * 2.5;
+          state.particles.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - (type === "confetti" ? 2.4 : 0.6),
+            life: 1,
+            size: type === "dust" ? 2 + Math.random() * 2.2 : 3 + Math.random() * 4,
+            color: cols[i % cols.length],
+            type
+          });
+        }
+      }
+
+      function updateParticles() {
+        for (let i = state.particles.length - 1; i >= 0; i--) {
+          const p = state.particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.type === "confetti" ? 0.11 : 0.04;
+          p.life -= p.type === "confetti" ? 0.015 : 0.032;
+          if (p.life <= 0) state.particles.splice(i, 1);
+        }
+      }
+
+      function drawParticles() {
+        for (const p of state.particles) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.translate(p.x, p.y);
+          if (p.type === "sparkle") {
+            ctx.beginPath();
+            ctx.moveTo(0, -p.size);
+            ctx.lineTo(p.size * 0.34, -p.size * 0.34);
+            ctx.lineTo(p.size, 0);
+            ctx.lineTo(p.size * 0.34, p.size * 0.34);
+            ctx.lineTo(0, p.size);
+            ctx.lineTo(-p.size * 0.34, p.size * 0.34);
+            ctx.lineTo(-p.size, 0);
+            ctx.lineTo(-p.size * 0.34, -p.size * 0.34);
+            ctx.closePath();
+            ctx.fill();
+          } else if (p.type === "confetti") {
+            ctx.rotate(p.life * 8);
+            ctx.fillRect(-p.size, -p.size * 0.5, p.size * 2, p.size);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.65, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      // ---------- GEOMETRİ ----------
+      function resizeCanvas() {
+        const rect = canvasBox.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(280, Math.floor(rect.width));
+        const h = Math.max(300, Math.floor(rect.height));
+
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        canvas.style.width = w + "px";
+        canvas.style.height = h + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const s = Math.min(w / 530, h / 455);
+        const cx = w / 2;
+        const baseY = h * 1.02;
+
+        const defs = [
+          { dx: -158, dy: -162, ang: -0.36, fw: 58, fl: 162, nw: 44, nh: 60 },
+          { dx: -79,  dy: -258, ang: -0.13, fw: 54, fl: 238, nw: 42, nh: 64 },
+          { dx: 0,    dy: -286, ang: 0.0,   fw: 56, fl: 260, nw: 44, nh: 68 },
+          { dx: 79,   dy: -258, ang: 0.13,  fw: 53, fl: 236, nw: 42, nh: 64 },
+          { dx: 147,  dy: -206, ang: 0.28,  fw: 46, fl: 192, nw: 36, nh: 54 }
+        ];
+
+        fingerGeoms = defs.map((d, i) => ({
+          i, x: cx + d.dx * s, y: baseY + d.dy * s, ang: d.ang,
+          fw: d.fw * s, fl: d.fl * s, nw: d.nw * s, nh: d.nh * s, s
+        }));
+      }
+
+      // ---------- TIRNAK ŞEKLİ ----------
+      function traceNailPath(c, w, h, shape) {
+        const hw = w / 2;
+        const base = h * 0.34;
+        const tip = -h * 0.85;
+
+        c.beginPath();
+        c.moveTo(-hw, base * 0.52);
+        c.quadraticCurveTo(0, base * 1.18, hw, base * 0.52);
+
+        if (shape === "square") {
+          c.lineTo(hw, tip + h * 0.08);
+          c.quadraticCurveTo(hw, tip, hw * 0.72, tip);
+          c.lineTo(-hw * 0.72, tip);
+          c.quadraticCurveTo(-hw, tip, -hw, tip + h * 0.08);
+        } else if (shape === "oval") {
+          c.lineTo(hw, tip * 0.45);
+          c.bezierCurveTo(hw, tip, -hw, tip, -hw, tip * 0.45);
+        } else if (shape === "coffin") {
+          c.lineTo(hw * 0.92, tip * 0.22);
+          c.lineTo(hw * 0.52, tip);
+          c.lineTo(-hw * 0.52, tip);
+          c.lineTo(-hw * 0.92, tip * 0.22);
+        } else if (shape === "stiletto") {
+          c.lineTo(hw * 0.92, tip * 0.08);
+          c.quadraticCurveTo(hw * 0.58, tip * 0.68, 0, tip * 1.1);
+          c.quadraticCurveTo(-hw * 0.58, tip * 0.68, -hw * 0.92, tip * 0.08);
+        } else {
+          // almond
+          c.lineTo(hw * 0.95, tip * 0.18);
+          c.bezierCurveTo(hw * 0.86, tip * 0.78, hw * 0.25, tip * 1.03, 0, tip);
+          c.bezierCurveTo(-hw * 0.25, tip * 1.03, -hw * 0.86, tip * 0.78, -hw * 0.95, tip * 0.18);
+        }
+        c.closePath();
+      }
+
+      // ---------- ÇİZİM DÖNGÜSÜ ----------
+      function render() {
+        state.time += 0.03;
+        const w = canvasBox.clientWidth;
+        const h = canvasBox.clientHeight;
+        if (!w || !h || fingerGeoms.length === 0) return;
+
+        const skin = SKIN_TONES[state.skinIndex];
+        const s = fingerGeoms[2].s;
+
+        // 1. Lüks Butik Salon Arka Planı
+        const bg = ctx.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, "#fff4f7");
+        bg.addColorStop(0.5, "#f9efe8");
+        bg.addColorStop(1, "#f2e7f8");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Ambient Işık Halkaları
+        ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+        ctx.beginPath(); ctx.arc(w * 0.16, h * 0.2, w * 0.16, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(w * 0.84, h * 0.22, w * 0.18, 0, Math.PI * 2); ctx.fill();
+
+        // 2. Bilek & Avuç İçi Silüeti
+        ctx.save();
+        ctx.shadowColor = "rgba(75, 38, 25, 0.16)";
+        ctx.shadowBlur = 28;
+        ctx.shadowOffsetY = 10;
+
+        // Bilek
+        const wristGrad = ctx.createLinearGradient(w * 0.32, 0, w * 0.68, 0);
+        wristGrad.addColorStop(0, skin.dark);
+        wristGrad.addColorStop(0.28, skin.light);
+        wristGrad.addColorStop(0.7, skin.mid);
+        wristGrad.addColorStop(1, skin.dark);
+        ctx.fillStyle = wristGrad;
+        ctx.beginPath();
+        ctx.roundRect(w * 0.5 - 92 * s, h * 0.86, 184 * s, 120 * s, 40 * s);
+        ctx.fill();
+
+        // Avuç içi
+        const palmGrad = ctx.createRadialGradient(w * 0.48, h * 0.84, 24 * s, w * 0.5, h * 0.94, 185 * s);
+        palmGrad.addColorStop(0, skin.light);
+        palmGrad.addColorStop(0.62, skin.mid);
+        palmGrad.addColorStop(1, skin.dark);
+        ctx.fillStyle = palmGrad;
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.95, 162 * s, 134 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // İnce Altın Bileklik (Opsiyonel)
+        if (state.showJewelry) {
+          ctx.save();
+          ctx.strokeStyle = "#d4a359";
+          ctx.lineWidth = 4.2 * s;
+          ctx.shadowColor = "rgba(180, 120, 30, 0.35)";
+          ctx.shadowBlur = 6;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.5 - 94 * s, h * 0.945);
+          ctx.quadraticCurveTo(w * 0.5, h * 0.985, w * 0.5 + 94 * s, h * 0.945);
+          ctx.stroke();
+
+          ctx.strokeStyle = "#fef08a";
+          ctx.lineWidth = 1.4 * s;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.5 - 88 * s, h * 0.943);
+          ctx.quadraticCurveTo(w * 0.5, h * 0.981, w * 0.5 + 88 * s, h * 0.943);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 3. Parmaklar & Tırnaklar
+        fingerGeoms.forEach((fg, idx) => {
+          const nail = state.nails[idx];
+          const isSelected = state.selectedFinger === idx;
+
+          ctx.save();
+          ctx.translate(fg.x, fg.y);
+          ctx.rotate(fg.ang);
+
+          // Parmak gövdesi (konik ve yumuşak)
+          const fgGrad = ctx.createLinearGradient(-fg.fw / 2, 0, fg.fw / 2, 0);
+          fgGrad.addColorStop(0, skin.dark);
+          fgGrad.addColorStop(0.26, skin.light);
+          fgGrad.addColorStop(0.68, skin.mid);
+          fgGrad.addColorStop(1, skin.dark);
+
+          ctx.save();
+          ctx.shadowColor = "rgba(70, 32, 18, 0.16)";
+          ctx.shadowBlur = 13;
+          ctx.shadowOffsetY = 5;
+          ctx.fillStyle = fgGrad;
+          ctx.beginPath();
+          const rx = fg.fw * 0.48;
+          ctx.moveTo(-fg.fw / 2 + rx, -fg.nh * 0.12);
+          ctx.lineTo(fg.fw / 2 - rx, -fg.nh * 0.12);
+          ctx.quadraticCurveTo(fg.fw / 2, -fg.nh * 0.12, fg.fw / 2, -fg.nh * 0.12 + rx);
+          ctx.lineTo(fg.fw * 0.54, fg.fl);
+          ctx.lineTo(-fg.fw * 0.54, fg.fl);
+          ctx.lineTo(-fg.fw / 2, -fg.nh * 0.12 + rx);
+          ctx.quadraticCurveTo(-fg.fw / 2, -fg.nh * 0.12, -fg.fw / 2 + rx, -fg.nh * 0.12);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          // Yumuşak pembemsi parmak ucu / tırnak yatağı sıcaklığı
+          const blushGrad = ctx.createRadialGradient(0, fg.nh * 0.12, fg.nw * 0.1, 0, fg.nh * 0.12, fg.nw * 0.85);
+          blushGrad.addColorStop(0, skin.blush);
+          blushGrad.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.save();
+          ctx.globalAlpha = 0.25;
+          ctx.fillStyle = blushGrad;
+          ctx.beginPath();
+          ctx.ellipse(0, fg.nh * 0.14, fg.nw * 0.72, fg.nh * 0.45, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // Gerçekçi Eklem Çizgileri
+          ctx.strokeStyle = "rgba(95, 50, 32, 0.22)";
+          ctx.lineWidth = 1.4 * s;
+          [0.88, 1.02, 1.72].forEach((m, mi) => {
+            ctx.beginPath();
+            ctx.moveTo(-fg.fw * (mi === 1 ? 0.19 : 0.27), fg.nh * m);
+            ctx.quadraticCurveTo(0, fg.nh * (m - 0.06), fg.fw * (mi === 1 ? 0.19 : 0.27), fg.nh * m);
+            ctx.stroke();
+          });
+
+          // Yüzük Parmağında Zarif Altın Yüzük (Opsiyonel)
+          if (state.showJewelry && idx === 3) {
+            ctx.save();
+            const ry = fg.nh * 1.42;
+            const ringGrad = ctx.createLinearGradient(-fg.fw * 0.55, ry, fg.fw * 0.55, ry);
+            ringGrad.addColorStop(0, "#b07d32");
+            ringGrad.addColorStop(0.5, "#fef08a");
+            ringGrad.addColorStop(1, "#b07d32");
+            ctx.fillStyle = ringGrad;
+            ctx.strokeStyle = "#8a5f1f";
+            ctx.lineWidth = 0.8 * s;
+            ctx.beginPath();
+            ctx.roundRect(-fg.fw * 0.53, ry - 4.5 * s, fg.fw * 1.06, 9 * s, 4 * s);
+            ctx.fill();
+            ctx.stroke();
+            // Küçük taş
+            ctx.fillStyle = "#ffffff";
+            ctx.shadowColor = "#ffffff";
+            ctx.shadowBlur = 5;
+            ctx.beginPath();
+            ctx.arc(0, ry - 1 * s, 3.2 * s, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Kütikül yağı ışıltısı
+          if (nail.oil) {
+            const oilGrad = ctx.createRadialGradient(0, fg.nh * 0.25, fg.nw * 0.1, 0, fg.nh * 0.25, fg.nw * 0.72);
+            oilGrad.addColorStop(0, "rgba(253, 224, 71, 0.55)");
+            oilGrad.addColorStop(1, "rgba(253, 224, 71, 0)");
+            ctx.fillStyle = oilGrad;
+            ctx.beginPath();
+            ctx.ellipse(0, fg.nh * 0.25, fg.nw * 0.68, fg.nh * 0.34, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Tırnak alt gölgesi
+          ctx.save();
+          ctx.shadowColor = "rgba(0,0,0,0.2)";
+          ctx.shadowBlur = 7;
+          ctx.shadowOffsetY = 3;
+          traceNailPath(ctx, fg.nw, fg.nh, nail.shape);
+          ctx.fillStyle = nail.color;
+          ctx.fill();
+          ctx.restore();
+
+          // Tırnak içi katmanlar (Clip)
+          ctx.save();
+          traceNailPath(ctx, fg.nw, fg.nh, nail.shape);
+          ctx.clip();
+
+          // Baz Renk
+          ctx.fillStyle = nail.color;
+          ctx.fillRect(-fg.nw, -fg.nh, fg.nw * 2, fg.nh * 2);
+
+          // 3D Yan Kavis Gölgesi
+          const sideGrad = ctx.createLinearGradient(-fg.nw / 2, 0, fg.nw / 2, 0);
+          sideGrad.addColorStop(0, "rgba(0,0,0,0.24)");
+          sideGrad.addColorStop(0.22, "rgba(255,255,255,0.06)");
+          sideGrad.addColorStop(0.78, "rgba(255,255,255,0.03)");
+          sideGrad.addColorStop(1, "rgba(0,0,0,0.24)");
+          ctx.fillStyle = sideGrad;
+          ctx.fillRect(-fg.nw, -fg.nh, fg.nw * 2, fg.nh * 2);
+
+          // Krom / Kedi Gözü Efektleri
+          if (nail.finish === "chrome") {
+            const chGrad = ctx.createLinearGradient(-fg.nw * 0.5, -fg.nh * 0.85, fg.nw * 0.5, fg.nh * 0.4);
+            chGrad.addColorStop(0, "rgba(255,255,255,0.58)");
+            chGrad.addColorStop(0.3, "rgba(0,0,0,0.22)");
+            chGrad.addColorStop(0.55, "rgba(255,255,255,0.88)");
+            chGrad.addColorStop(0.78, "rgba(0,0,0,0.2)");
+            chGrad.addColorStop(1, "rgba(255,255,255,0.46)");
+            ctx.fillStyle = chGrad;
+            ctx.fillRect(-fg.nw, -fg.nh, fg.nw * 2, fg.nh * 2);
+          } else if (nail.finish === "cateye") {
+            const shift = Math.sin(state.time * 0.9 + idx) * 0.08;
+            const cg = ctx.createLinearGradient(-fg.nw * 0.65, -fg.nh * 0.55, fg.nw * 0.65, fg.nh * 0.35);
+            cg.addColorStop(0, "rgba(0,0,0,0.2)");
+            cg.addColorStop(Math.max(0.1, 0.44 + shift), "rgba(255,255,255,0.04)");
+            cg.addColorStop(0.52 + shift, "rgba(255,255,255,0.84)");
+            cg.addColorStop(Math.min(0.9, 0.6 + shift), "rgba(255,255,255,0.04)");
+            cg.addColorStop(1, "rgba(0,0,0,0.22)");
+            ctx.fillStyle = cg;
+            ctx.fillRect(-fg.nw, -fg.nh, fg.nw * 2, fg.nh * 2);
+          }
+
+          // Desen Şablonları
+          if (nail.pattern === "french") {
+            ctx.fillStyle = nail.patternColor;
+            ctx.fillRect(-fg.nw, -fg.nh, fg.nw * 2, fg.nh * 0.52);
+            ctx.fillStyle = nail.color;
+            ctx.beginPath();
+            ctx.ellipse(0, -fg.nh * 0.06, fg.nw * 0.66, fg.nh * 0.44, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (nail.pattern === "ombre") {
+            const og = ctx.createLinearGradient(0, -fg.nh * 0.85, 0, fg.nh * 0.4);
+            og.addColorStop(0, nail.patternColor);
+            og.addColorStop(0.75, "rgba(255,255,255,0)");
+            ctx.fillStyle = og;
+            ctx.fillRect(-fg.nw, -fg.nh, fg.nw * 2, fg.nh * 2);
+          } else if (nail.pattern === "dots") {
+            ctx.fillStyle = nail.patternColor;
+            [[-0.22, -0.55], [0.22, -0.45], [-0.15, -0.2], [0.2, -0.05], [0, 0.14]].forEach(([px, py]) => {
+              ctx.beginPath();
+              ctx.arc(px * fg.nw, py * fg.nh, fg.nw * 0.08, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          } else if (nail.pattern === "hearts") {
+            ctx.fillStyle = nail.patternColor;
+            ctx.font = `${fg.nw * 0.48}px sans-serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("❤", 0, -fg.nh * 0.22);
+          } else if (nail.pattern === "marble") {
+            ctx.strokeStyle = nail.patternColor;
+            ctx.globalAlpha = 0.68;
+            ctx.lineWidth = 2.2 * s;
+            ctx.beginPath();
+            ctx.moveTo(-fg.nw * 0.45, -fg.nh * 0.7);
+            ctx.bezierCurveTo(-fg.nw * 0.05, -fg.nh * 0.3, fg.nw * 0.3, -fg.nh * 0.45, fg.nw * 0.48, fg.nh * 0.25);
+            ctx.moveTo(-fg.nw * 0.3, fg.nh * 0.2);
+            ctx.bezierCurveTo(-fg.nw * 0.05, -fg.nh * 0.1, fg.nw * 0.1, -fg.nh * 0.2, fg.nw * 0.4, -fg.nh * 0.6);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+
+          // Animasyonlu Sim (Glitter)
+          if (nail.finish === "glitter") {
+            for (let g = 0; g < 26; g++) {
+              const s1 = Math.sin((idx + 1) * 12.9898 + g * 78.233) * 43758.5453;
+              const s2 = Math.sin((idx + 1) * 41.123 + g * 19.341) * 24634.6345;
+              const gx = (s1 - Math.floor(s1) - 0.5) * fg.nw * 0.9;
+              const gy = (s2 - Math.floor(s2) - 0.66) * fg.nh * 1.1;
+              const twinkle = 0.55 + 0.45 * Math.sin(state.time * 3.2 + g);
+              ctx.save();
+              ctx.globalAlpha = twinkle;
+              ctx.fillStyle = g % 3 === 0 ? "#ffffff" : (g % 2 === 0 ? "#fde047" : "#fbcfe8");
+              ctx.beginPath();
+              ctx.arc(gx, gy, (g % 4 === 0 ? 2.1 : 1.25) * s, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+          }
+
+          // Serbest Çizimler
+          for (const st of nail.strokes) {
+            if (st.pts.length < 2) continue;
+            ctx.strokeStyle = st.color;
+            ctx.lineWidth = st.size * s;
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            ctx.beginPath();
+            st.pts.forEach((pt, pi) => {
+              const px = pt.rx * fg.nw;
+              const py = pt.ry * fg.nh;
+              if (pi === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            });
+            ctx.stroke();
+          }
+
+          // 3D Süsler
+          for (const stk of nail.stickers) {
+            ctx.save();
+            ctx.shadowColor = "rgba(0,0,0,0.3)";
+            ctx.shadowBlur = 3;
+            ctx.shadowOffsetY = 1.6;
+            ctx.font = `${fg.nw * 0.44}px sans-serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(stk.emoji, stk.rx * fg.nw, stk.ry * fg.nh);
+            ctx.restore();
+          }
+
+          // Kütikül İç Gölgesi
+          ctx.strokeStyle = "rgba(0, 0, 0, 0.25)";
+          ctx.lineWidth = 4.2 * s;
+          ctx.beginPath();
+          ctx.arc(0, fg.nh * 0.22, fg.nw * 0.56, 0.14 * Math.PI, 0.86 * Math.PI);
+          ctx.stroke();
+
+          // Glossy Specular Highlight
+          if (nail.finish === "matte") {
+            ctx.fillStyle = "rgba(255,255,255,0.09)";
+            ctx.fillRect(-fg.nw, -fg.nh, fg.nw * 2, fg.nh * 2);
+          } else {
+            const alpha = nail.cured ? 0.78 : (nail.finish === "glossy" || nail.baseCoat || nail.finish === "chrome" ? 0.55 : 0.36);
+            ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+            ctx.beginPath();
+            ctx.ellipse(-fg.nw * 0.21, -fg.nh * 0.22, fg.nw * 0.115, fg.nh * 0.36, 0.11, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = `rgba(255,255,255,${alpha * 0.65})`;
+            ctx.beginPath();
+            ctx.ellipse(fg.nw * 0.21, -fg.nh * 0.48, fg.nw * 0.055, fg.nh * 0.11, -0.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.restore(); // clip sonu
+
+          // Seçili tırnak vurgusu
+          traceNailPath(ctx, fg.nw, fg.nh, nail.shape);
+          ctx.strokeStyle = isSelected ? "#e11d74" : "rgba(131, 24, 67, 0.2)";
+          ctx.lineWidth = isSelected ? 2.6 : 1.1;
+          ctx.stroke();
+
+          ctx.restore();
+        });
+
+        updateParticles();
+        drawParticles();
+        requestAnimationFrame(render);
+      }
+
+      // ---------- ETKİLEŞİM (MOUSE + TOUCH) ----------
+      function getPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
+        return { x: cx - rect.left, y: cy - rect.top };
+      }
+
+      function hitTest(px, py) {
+        for (let i = 0; i < fingerGeoms.length; i++) {
+          const fg = fingerGeoms[i];
+          const dx = px - fg.x;
+          const dy = py - fg.y;
+          const cos = Math.cos(-fg.ang);
+          const sin = Math.sin(-fg.ang);
+          const lx = dx * cos - dy * sin;
+          const ly = dx * sin + dy * cos;
+          if (Math.abs(lx) <= fg.nw * 0.66 && ly >= -fg.nh * 0.94 && ly <= fg.nh * 0.46) {
+            return { i, rx: lx / fg.nw, ry: ly / fg.nh, x: px, y: py };
+          }
+        }
+        return null;
+      }
+
+      function onDown(e) {
+        const pt = getPoint(e);
+        const hit = hitTest(pt.x, pt.y);
+        if (!hit) return;
+
+        state.isDown = true;
+        state.selectedFinger = hit.i;
+        updateFingerButtons();
+
+        if (state.activeTab === "prep") {
+          state.nails[hit.i].fileProgress = Math.min(100, state.nails[hit.i].fileProgress + 20);
+          updateSpaUI();
+          spawnParticles(hit.x, hit.y, "dust", 8);
+          spawnParticles(hit.x, hit.y, "sparkle", 3);
+          sfxShimmer();
+        } else if (state.activeTab === "shape") {
+          pushHistory();
+          const n = state.nails[hit.i];
+          n.color = state.currentColor;
+          n.finish = state.currentFinish;
+          spawnParticles(hit.x, hit.y, "sparkle", 8);
+          sfxPop();
+          evaluateClientOrder();
+        } else if (state.activeTab === "art" && state.drawMode) {
+          pushHistory();
+          state.drawFinger = hit.i;
+          state.activeStroke = { color: state.brushColor, size: state.brushSize, pts: [{ rx: hit.rx, ry: hit.ry }] };
+          state.nails[hit.i].strokes.push(state.activeStroke);
+          sfxPop();
+        } else if (state.activeTab === "charms") {
+          pushHistory();
+          state.nails[hit.i].stickers.push({ emoji: state.activeSticker, rx: hit.rx, ry: hit.ry });
+          spawnParticles(hit.x, hit.y, "sparkle", 10);
+          sfxShimmer();
+          evaluateClientOrder();
+        }
+      }
+
+      function onMove(e) {
+        if (!state.isDown) return;
+        const pt = getPoint(e);
+        const hit = hitTest(pt.x, pt.y);
+        if (!hit) return;
+
+        if (state.activeTab === "prep") {
+          state.nails[hit.i].fileProgress = Math.min(100, state.nails[hit.i].fileProgress + 8);
+          updateSpaUI();
+          spawnParticles(hit.x, hit.y, "dust", 4);
+        } else if (state.activeTab === "art" && state.drawMode && state.activeStroke && hit.i === state.drawFinger) {
+          state.activeStroke.pts.push({ rx: hit.rx, ry: hit.ry });
+        }
+      }
+
+      function onUp() {
+        state.isDown = false;
+        state.activeStroke = null;
+        state.drawFinger = -1;
+      }
+
+      canvas.addEventListener("mousedown", onDown);
+      canvas.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onUp);
+      canvas.addEventListener("touchstart", (e) => { e.preventDefault(); onDown(e); }, { passive: false });
+      canvas.addEventListener("touchmove", (e) => { e.preventDefault(); onMove(e); }, { passive: false });
+      window.addEventListener("touchend", onUp);
+
+      // ---------- MÜŞTERİ MODU ----------
+      function renderClientCard() {
+        const order = CLIENT_ORDERS[state.orderIdx % CLIENT_ORDERS.length];
+        document.getElementById("clientAvatar").textContent = order.avatar;
+        document.getElementById("clientName").textContent = `${order.name}'in Siparişi`;
+        document.getElementById("clientQuote").textContent = order.text;
+        document.getElementById("starCount").textContent = state.stars;
+        evaluateClientOrder(false);
+      }
+
+      function evaluateClientOrder(allowCelebrate = true) {
+        if (state.mode !== "client") return;
+        const order = CLIENT_ORDERS[state.orderIdx % CLIENT_ORDERS.length];
+        const items = [
+          { label: SHAPE_NAMES[order.shape], ok: state.nails.some(n => n.shape === order.shape) },
+          { label: `Renk: ${order.colorFam}`, ok: state.nails.some(n => getColorFamily(n.color) === order.colorFam) },
+          { label: FINISH_NAMES[order.finish], ok: state.nails.some(n => n.finish === order.finish) },
+          { label: `${order.sticker} Süs`, ok: state.nails.some(n => n.stickers.some(s => s.emoji === order.sticker)) }
+        ];
+
+        document.getElementById("clientChecklist").innerHTML = items
+          .map(it => `<span class="check-pill ${it.ok ? "done" : ""}">${it.ok ? "✅" : "⬜"} ${it.label}</span>`)
+          .join("");
+
+        if (allowCelebrate && !state.orderCompleted && items.every(i => i.ok)) {
+          state.orderCompleted = true;
+          state.stars += 3;
+          document.getElementById("starCount").textContent = state.stars;
+          document.getElementById("celebrationBanner").classList.add("show");
+          sfxChime();
+          spawnParticles(canvasBox.clientWidth * 0.5, canvasBox.clientHeight * 0.35, "confetti", 48);
+          showToast("🎉 Sipariş tamam! +3 Yıldız!");
+        }
+      }
+
+      function nextClient() {
+        state.orderIdx = (state.orderIdx + 1) % CLIENT_ORDERS.length;
+        state.orderCompleted = false;
+        document.getElementById("celebrationBanner").classList.remove("show");
+        renderClientCard();
+      }
+
+      // ---------- UI BAĞLANTILARI ----------
+      function updateSpaUI() {
+        const p = state.nails[state.selectedFinger].fileProgress;
+        document.getElementById("filePct").textContent = p + "%";
+        document.getElementById("fileBar").style.width = p + "%";
+      }
+
+      function updateFingerButtons() {
+        document.querySelectorAll(".finger-btn").forEach(b => {
+          b.classList.toggle("active", Number(b.dataset.finger) === state.selectedFinger);
+        });
+        updateSpaUI();
+      }
+
+      // Renk Paleti
+      const palEl = document.getElementById("colorPalette");
+      PALETTE.forEach(item => {
+        const b = document.createElement("button");
+        b.className = "swatch" + (item.hex === state.currentColor ? " active" : "");
+        b.style.background = item.hex;
+        b.title = item.fam;
+        b.addEventListener("click", () => {
+          pushHistory();
+          document.querySelectorAll(".swatch").forEach(s => s.classList.remove("active"));
+          b.classList.add("active");
+          state.currentColor = item.hex;
+          state.nails[state.selectedFinger].color = item.hex;
+          state.nails[state.selectedFinger].finish = state.currentFinish;
+          const fg = fingerGeoms[state.selectedFinger];
+          if (fg) spawnParticles(fg.x, fg.y - fg.nh * 0.3, "sparkle", 6);
+          sfxPop();
+          evaluateClientOrder();
+        });
+        palEl.appendChild(b);
+      });
+
+      // Modlar
+      const modeFree = document.getElementById("modeFree");
+      const modeClient = document.getElementById("modeClient");
+      const clientCard = document.getElementById("clientCard");
+
+      modeFree.addEventListener("click", () => {
+        state.mode = "free";
+        modeFree.classList.add("active");
+        modeClient.classList.remove("active");
+        clientCard.classList.remove("show");
+        document.getElementById("celebrationBanner").classList.remove("show");
+      });
+
+      modeClient.addEventListener("click", () => {
+        state.mode = "client";
+        modeClient.classList.add("active");
+        modeFree.classList.remove("active");
+        clientCard.classList.add("show");
+        renderClientCard();
+      });
+
+      document.getElementById("btnNextClient").addEventListener("click", nextClient);
+      document.getElementById("btnClaimNext").addEventListener("click", nextClient);
+
+      // Takı toggle
+      document.getElementById("btnJewelry").addEventListener("click", (e) => {
+        state.showJewelry = !state.showJewelry;
+        e.currentTarget.textContent = state.showJewelry ? "💍 Takı: Açık" : "💍 Takı: Kapalı";
+        sfxPop();
+      });
+
+      // Ses toggle
+      document.getElementById("btnSound").addEventListener("click", (e) => {
+        soundOn = !soundOn;
+        e.currentTarget.textContent = soundOn ? "🔊" : "🔇";
+        showToast(soundOn ? "Ses açık 🔊" : "Ses kapalı 🔇");
+      });
+
+      // Ten rengi
+      document.querySelectorAll(".skin-swatch").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".skin-swatch").forEach(s => s.classList.remove("active"));
+          btn.classList.add("active");
+          state.skinIndex = Number(btn.dataset.skin);
+          sfxPop();
+        });
+      });
+
+      // Sekmeler
+      const stageHint = document.getElementById("stageHint");
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".panel-section").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          state.activeTab = btn.dataset.tab;
+          document.getElementById("tab-" + state.activeTab).classList.add("active");
+
+          const hints = {
+            prep: "🧽 Tırnağa dokun veya sürterek törpüle!",
+            shape: "💅 Şekil, doku veya renk seç — tırnağa dokun!",
+            art: state.drawMode ? "✏️ Tırnak içinde serbest çizim yap!" : "🎨 Desen şablonu seç veya çizimi aç!",
+            charms: "💎 3D süs seçip tırnağa dokun!",
+            uv: "💜 UV Lamba ile kurutup PNG kaydet!"
+          };
+          stageHint.textContent = hints[state.activeTab] || "";
+        });
+      });
+
+      // Parmak seçimi
+      document.querySelectorAll(".finger-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedFinger = Number(btn.dataset.finger);
+          updateFingerButtons();
+        });
+      });
+
+      // Bakım
+      document.getElementById("btnFile").addEventListener("click", () => {
+        const n = state.nails[state.selectedFinger];
+        n.fileProgress = Math.min(100, n.fileProgress + 25);
+        const fg = fingerGeoms[state.selectedFinger];
+        if (fg) spawnParticles(fg.x, fg.y - fg.nh * 0.3, "dust", 9);
+        updateSpaUI();
+        sfxShimmer();
+        showToast("Tırnak törpülendi ✨");
+      });
+
+      document.getElementById("btnOil").addEventListener("click", () => {
+        state.nails[state.selectedFinger].oil = true;
+        const fg = fingerGeoms[state.selectedFinger];
+        if (fg) spawnParticles(fg.x, fg.y, "oil", 8);
+        sfxPop();
+        showToast("Kütikül yağı sürüldü 💧");
+      });
+
+      document.getElementById("btnBase").addEventListener("click", () => {
+        state.nails[state.selectedFinger].baseCoat = true;
+        const fg = fingerGeoms[state.selectedFinger];
+        if (fg) spawnParticles(fg.x, fg.y - fg.nh * 0.2, "sparkle", 7);
+        sfxPop();
+        showToast("Baz kat uygulandı ✨");
+      });
+
+      // Şekil & Doku
+      document.querySelectorAll("[data-shape]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          pushHistory();
+          document.querySelectorAll("[data-shape]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.nails[state.selectedFinger].shape = btn.dataset.shape;
+          sfxPop();
+          evaluateClientOrder();
+        });
+      });
+
+      document.querySelectorAll("[data-finish]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          pushHistory();
+          document.querySelectorAll("[data-finish]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.currentFinish = btn.dataset.finish;
+          state.nails[state.selectedFinger].finish = state.currentFinish;
+          sfxPop();
+          evaluateClientOrder();
+        });
+      });
+
+      // Desen & Çizim
+      document.querySelectorAll("[data-pattern]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          pushHistory();
+          document.querySelectorAll("[data-pattern]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const n = state.nails[state.selectedFinger];
+          n.pattern = btn.dataset.pattern;
+          n.patternColor = state.patternColor;
+          sfxPop();
+        });
+      });
+
+      document.getElementById("patternColor").addEventListener("input", (e) => {
+        state.patternColor = e.target.value;
+        state.nails[state.selectedFinger].patternColor = state.patternColor;
+      });
+
+      document.getElementById("drawModeCheck").addEventListener("change", (e) => {
+        state.drawMode = e.target.checked;
+        stageHint.textContent = state.drawMode ? "✏️ Tırnak içinde serbest çizim yap!" : "🎨 Desen şablonu seç veya çizimi aç!";
+      });
+
+      document.getElementById("brushSize").addEventListener("input", (e) => {
+        state.brushSize = Number(e.target.value);
+        document.getElementById("brushSizeLbl").textContent = state.brushSize;
+      });
+
+      document.getElementById("brushColor").addEventListener("input", (e) => {
+        state.brushColor = e.target.value;
+      });
+
+      // 3D Süsler
+      document.querySelectorAll("[data-sticker]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-sticker]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.activeSticker = btn.dataset.sticker;
+        });
+      });
+
+      document.getElementById("btnCopyAll").addEventListener("click", () => {
+        pushHistory();
+        const src = JSON.stringify(state.nails[state.selectedFinger]);
+        state.nails = [0, 1, 2, 3, 4].map(() => JSON.parse(src));
+        sfxShimmer();
+        evaluateClientOrder();
+        showToast("Tasarım tüm ele uygulandı! ✨");
+      });
+
+      document.getElementById("btnClearNail").addEventListener("click", () => {
+        pushHistory();
+        const n = state.nails[state.selectedFinger];
+        n.pattern = "none";
+        n.strokes = [];
+        n.stickers = [];
+        evaluateClientOrder(false);
+        showToast("Seçili tırnak temizlendi 🧹");
+      });
+
+      // UV Lamba
+      document.getElementById("btnCure").addEventListener("click", () => {
+        const overlay = document.getElementById("uvOverlay");
+        const countEl = document.getElementById("uvCountdown");
+        const progEl = document.getElementById("uvProgress");
+        overlay.classList.add("active");
+        sfxUvHum();
+
+        let elapsed = 0;
+        const duration = 3000;
+        const timer = setInterval(() => {
+          elapsed += 100;
+          progEl.style.width = Math.min(100, (elapsed / duration) * 100) + "%";
+          countEl.textContent = Math.max(0, Math.ceil((duration - elapsed) / 1000));
+          if (elapsed >= duration) {
+            clearInterval(timer);
+            overlay.classList.remove("active");
+            state.nails.forEach((n, i) => {
+              n.cured = true;
+              const fg = fingerGeoms[i];
+              if (fg) spawnParticles(fg.x, fg.y - fg.nh * 0.3, "sparkle", 14);
+            });
+            sfxChime();
+            showToast("Bling! Işıl ışıl oldu 💜✨");
+          }
+        }, 100);
+      });
+
+      // PNG Export
+      document.getElementById("btnSave").addEventListener("click", () => {
+        const ex = document.createElement("canvas");
+        ex.width = canvas.width;
+        ex.height = canvas.height;
+        const ec = ex.getContext("2d");
+        ec.drawImage(canvas, 0, 0);
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = ex.width / dpr;
+        const h = ex.height / dpr;
+        ec.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const text = "Çağla Nail Art Studio 💅";
+        ec.font = "italic 700 15px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        ec.textAlign = "right";
+        ec.textBaseline = "bottom";
+
+        const bw = ec.measureText(text).width + 24;
+        const bh = 28;
+        const x = w - 14;
+        const y = h - 14;
+
+        ec.fillStyle = "rgba(255, 255, 255, 0.84)";
+        ec.beginPath();
+        if (ec.roundRect) ec.roundRect(x - bw, y - bh, bw, bh, 12);
+        else ec.rect(x - bw, y - bh, bw, bh);
+        ec.fill();
+        ec.strokeStyle = "rgba(225, 29, 116, 0.28)";
+        ec.lineWidth = 1;
+        ec.stroke();
+
+        ec.fillStyle = "#9d174d";
+        ec.fillText(text, x - 12, y - 6);
+
+        const a = document.createElement("a");
+        a.download = "cagla-nail-art-studio.png";
+        a.href = ex.toDataURL("image/png");
+        a.click();
+        sfxChime();
+        showToast("PNG kaydedildi! 📸💖");
+      });
+
+      // Undo & Reset
+      document.getElementById("btnUndo").addEventListener("click", () => {
+        if (!state.history.length) return showToast("Geri alınacak işlem yok");
+        state.nails = JSON.parse(state.history.pop());
+        updateSpaUI();
+        evaluateClientOrder(false);
+        showToast("Geri alındı ↩️");
+      });
+
+      document.getElementById("btnReset").addEventListener("click", () => {
+        pushHistory();
+        state.nails = [makeNail(), makeNail(), makeNail(), makeNail(), makeNail()];
+        state.orderCompleted = false;
+        document.getElementById("celebrationBanner").classList.remove("show");
+        updateSpaUI();
+        evaluateClientOrder(false);
+        showToast("Stüdyo sıfırlandı 🔄");
+      });
+
+      // ---------- MÜZİK WIDGET ----------
+      const musicWidget = document.getElementById("musicWidget");
+      const bgAudio = document.getElementById("bgAudio");
+      const btnMusicPlay = document.getElementById("btnMusicPlay");
+      const musicControls = document.getElementById("musicControls");
+      const musicVolume = document.getElementById("musicVolume");
+      const musicTrackTitle = document.getElementById("musicTrackTitle");
+      const musicTrackSub = document.getElementById("musicTrackSub");
+      let audioObjUrl = null;
+
+      document.getElementById("btnMusic").addEventListener("click", () => musicWidget.classList.toggle("open"));
+      document.getElementById("btnMusicClose").addEventListener("click", () => musicWidget.classList.remove("open"));
+      musicVolume.addEventListener("input", () => { bgAudio.volume = Number(musicVolume.value); });
+      bgAudio.volume = Number(musicVolume.value);
+
+      bgAudio.addEventListener("play", () => {
+        musicWidget.classList.add("playing");
+        btnMusicPlay.textContent = "⏸";
+        musicTrackSub.textContent = "Çalıyor (döngüde) 🎶";
+      });
+      bgAudio.addEventListener("pause", () => {
+        musicWidget.classList.remove("playing");
+        btnMusicPlay.textContent = "▶";
+        musicTrackSub.textContent = "Duraklatıldı";
+      });
+
+      btnMusicPlay.addEventListener("click", () => {
+        if (!bgAudio.src) return;
+        bgAudio.paused ? bgAudio.play().catch(() => {}) : bgAudio.pause();
+      });
+
+      document.getElementById("musicFileInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (audioObjUrl) URL.revokeObjectURL(audioObjUrl);
+        audioObjUrl = URL.createObjectURL(file);
+        bgAudio.src = audioObjUrl;
+        musicTrackTitle.textContent = file.name.replace(/\.[^/.]+$/, "");
+        musicControls.classList.add("show");
+        bgAudio.play().catch(() => showToast("Dosya yüklendi, oynat tuşuna bas ▶"));
+      });
+
+      // ---------- BAŞLAT ----------
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+      updateSpaUI();
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
